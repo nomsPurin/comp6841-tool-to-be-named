@@ -7,7 +7,7 @@ import { detectScreenResolution } from "./lib/metrics/screenResolution"
 function App() {
   const [browser, setBrowser] = useState(null)
   const [platform, setPlatform] = useState(null)
-  const [screenResolution, setScreenResoluiton] = useState(null)
+  const [screenResolution, setScreenResolution] = useState(null)
 
   useEffect(() => {
     const userAgent = detectBrowser();
