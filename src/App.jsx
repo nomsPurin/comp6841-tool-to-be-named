@@ -2,16 +2,20 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import { detectBrowser } from "./lib/metrics/browser"
 import { detectPlatform } from "./lib/metrics/platform"
+import { detectScreenResolution } from "./lib/metrics/screenResolution"
 
 function App() {
   const [browser, setBrowser] = useState(null)
   const [platform, setPlatform] = useState(null)
+  const [screenResolution, setScreenResoluiton] = useState(null)
 
   useEffect(() => {
     const userAgent = detectBrowser();
-    setBrowser(userAgent)
+    setBrowser(userAgent);
     const platform = detectPlatform();
-    detectPlatform(platform)
+    setPlatform(platform);
+    const screenResolution = detectScreenResolution();
+    setScreenResolution(screenResolution)
   })
 
   return (
@@ -27,6 +31,12 @@ function App() {
         <div>
           <h2>{platform.label}</h2>
           <p>{platform.value}</p>
+        </div>
+      )}
+      {screenResolution && (
+        <div>
+          <h2>{screenResolution.label}</h2>
+          <p>{screenResolution.value}</p>
         </div>
       )}
     </div>
