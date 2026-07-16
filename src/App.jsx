@@ -14,13 +14,13 @@ function App() {
   useEffect(() => {
     const userAgent = detectBrowser();
     setBrowser(userAgent);
-    const platform = detectPlatform();
-    setPlatform(platform);
-    const screenResolution = detectScreenResolution();
-    setScreenResolution(screenResolution)
-    const fonts = detectFonts();
-    setFonts(fonts)
-  }, [])
+    const platformResult = detectPlatform();
+    setPlatform(platformResult);
+    const screenResolutionResult = detectScreenResolution();
+    setScreenResolution(screenResolutionResult);
+    const fontsResult = detectFonts();
+    setFonts(fontsResult);
+  }, []);
 
   return (
     <div>
@@ -51,6 +51,6 @@ function App() {
       )}
     </div>
   );
-}
+};
 
 export default App;
