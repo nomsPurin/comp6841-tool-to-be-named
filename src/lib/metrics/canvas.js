@@ -1,6 +1,6 @@
 export function detectCanvas() {
   const canvas = document.createElement("canvas");
-  const webGl = canvas.getContext("webGl") || canvas.getContext("experimental-webGl");
+  const webGl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
 
   let webGlRenderer = "Not supported";
   let webGlVendor = "Not supported";
