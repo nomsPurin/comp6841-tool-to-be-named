@@ -20,7 +20,7 @@ function App() {
     setScreenResolution(screenResolution)
     const fonts = detectFonts();
     setFonts(fonts)
-  })
+  }, [])
 
   return (
     <div>
