@@ -3,11 +3,13 @@ import { useState, useEffect } from "react";
 import { detectBrowser } from "./lib/metrics/browser"
 import { detectPlatform } from "./lib/metrics/platform"
 import { detectScreenResolution } from "./lib/metrics/screenResolution"
+import { detectFonts } from "./lib/metrics/fonts"
 
 function App() {
-  const [browser, setBrowser] = useState(null)
-  const [platform, setPlatform] = useState(null)
-  const [screenResolution, setScreenResolution] = useState(null)
+  const [browser, setBrowser] = useState(null);
+  const [platform, setPlatform] = useState(null);
+  const [screenResolution, setScreenResolution] = useState(null);
+  const [fonts, setFonts] = useState(null);
 
   useEffect(() => {
     const userAgent = detectBrowser();
@@ -16,6 +18,8 @@ function App() {
     setPlatform(platform);
     const screenResolution = detectScreenResolution();
     setScreenResolution(screenResolution)
+    const fonts = detectFonts();
+    setFonts(fonts)
   })
 
   return (
@@ -37,6 +41,12 @@ function App() {
         <div>
           <h2>{screenResolution.label}</h2>
           <p>{screenResolution.value}</p>
+        </div>
+      )}
+      {fonts && (
+        <div>
+          <h2>{fonts.label}</h2>
+          <p>{fonts.value}</p>
         </div>
       )}
     </div>
