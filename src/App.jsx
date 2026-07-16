@@ -4,12 +4,14 @@ import { detectBrowser } from "./lib/metrics/browser"
 import { detectPlatform } from "./lib/metrics/platform"
 import { detectScreenResolution } from "./lib/metrics/screenResolution"
 import { detectFonts } from "./lib/metrics/fonts"
+import { detectCanvas } from "./lib/metrics/canvas"
 
 function App() {
   const [browser, setBrowser] = useState(null);
   const [platform, setPlatform] = useState(null);
   const [screenResolution, setScreenResolution] = useState(null);
   const [fonts, setFonts] = useState(null);
+  const [webGl, setWebGl] = useState(null);
 
   useEffect(() => {
     const userAgent = detectBrowser();
@@ -20,6 +22,8 @@ function App() {
     setScreenResolution(screenResolutionResult);
     const fontsResult = detectFonts();
     setFonts(fontsResult);
+    const canvas = detectCanvas();
+    setWebGl(canvas);
   }, []);
 
   return (
@@ -49,8 +53,14 @@ function App() {
           <p>{fonts.value}</p>
         </div>
       )}
+      {webGl && (
+        <div>
+          <h2>{webGl.label}</h2>
+          <p>{webGl.value}</p>
+        </div>
+      )}
     </div>
   );
-};
+}
 
 export default App;
