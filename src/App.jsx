@@ -61,7 +61,7 @@ function App() {
             <li>Platform/OS ({score.metricBreakdown.platform.name}): {score.metricBreakdown.platform.bits} bits</li>
             <li>Screen Resolution: {score.metricBreakdown.screenResolution.bits} bits</li>
             <li>Fonts: {score.metricBreakdown.fonts.bits} bits</li>
-            <li>WebGL/Canvas: {score.metricBreakdown.webgl.bits} bits</li>
+            <li>WebGL/Canvas: {score.metricBreakdown.webGl.bits} bits</li>
           </ul>
         </div>
       )}
