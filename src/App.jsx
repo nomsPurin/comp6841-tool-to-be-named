@@ -6,6 +6,7 @@ import { detectScreenResolution } from "./lib/metrics/screenResolution"
 import { detectFonts } from "./lib/metrics/fonts"
 import { detectCanvas } from "./lib/metrics/canvas"
 import { calculateDetectability } from "./lib/scoring";
+import { translateBrowser, translateOs, translateScreenResolution, translateFonts, translateWebGl } from "./lib/translation";
 
 function App() {
   const [browser, setBrowser] = useState(null);
@@ -61,43 +62,48 @@ function App() {
             <li>Platform/OS ({score.metricBreakdown.platform.name}): {score.metricBreakdown.platform.bits} bits</li>
             <li>Screen Resolution: {score.metricBreakdown.screenResolution.bits} bits</li>
             <li>Fonts: {score.metricBreakdown.fonts.bits} bits</li>
-            <li>WebGL/Canvas: {score.metricBreakdown.webGl.bits} bits</li>
+            <li>WebGL: {score.metricBreakdown.webGl.bits} bits</li>
           </ul>
         </div>
       )}
 
-      {browser && (
+      {browser && score && (
         <div>
           <h2>{browser.label}</h2>
           <p>{browser.value}</p>
+          <p><em>{translateBrowser(score.metricBreakdown.browser.name)}</em></p>
         </div>
       )}
 
-      {platform && (
+      {platform && score && (
         <div>
           <h2>{platform.label}</h2>
           <p>{platform.value}</p>
+          <p><em>{translateOs(score.metricBreakdown.platform.name)}</em></p>
         </div>
       )}
 
-      {screenResolution && (
+      {screenResolution && score && (
         <div>
           <h2>{screenResolution.label}</h2>
           <p>{screenResolution.value}</p>
+          <p><em>{translateScreenResolution(screenResolution.value)}</em></p>
         </div>
       )}
 
-      {fonts && (
+      {fonts && score && (
         <div>
           <h2>{fonts.label}</h2>
           <p>{fonts.value}</p>
+          <p><em>{translateFonts(fonts.value.split(", ").length)}</em></p>
         </div>
       )}
 
-      {webGl && (
+      {webGl && score && (
         <div>
           <h2>{webGl.label}</h2>
           <p>{webGl.value}</p>
+          <p><em>{translateWebGl(webGl.value, score.metricBreakdown.webGl.bits)}</em></p>
         </div>
       )}
     </div>
