@@ -46,9 +46,9 @@ function App() {
   return (
     <div>
       <h1>PlainSite</h1>
-
+      <p className="tagline">Checking if you're hiding in plain sight... or not.</p>
       {score && (
-        <div>
+        <div className="score-card">
           <h2>Your Detectability</h2>
           <h3>You are ~{score.detectabilityPercentage.toFixed(2)}% detectable.</h3>
           <p>
