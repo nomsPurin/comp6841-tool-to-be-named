@@ -7,6 +7,7 @@ import { detectFonts } from "./lib/metrics/fonts"
 import { detectCanvas } from "./lib/metrics/canvas"
 import { calculateDetectability } from "./lib/scoring";
 import { translateBrowser, translateOs, translateScreenResolution, translateFonts, translateWebGl } from "./lib/translation";
+import { Link } from "react-router-dom";
 
 function App() {
   const [browser, setBrowser] = useState(null);
@@ -66,6 +67,7 @@ function App() {
           </ul>
         </div>
       )}
+      <Link to="/mitigations">See how to reduce your detectability</Link>
 
       {browser && score && (
         <div>
