@@ -37,3 +37,14 @@ h1 {
   opacity: 0.6;
   margin: 0 0 12px;
 }
+
+.score-stamp {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #A63D40;
+  border: 3px solid #A63D40;
+  border-radius: 6px;
+  padding: 6px 16px;
+  margin: 4px 0 16px;
+}
