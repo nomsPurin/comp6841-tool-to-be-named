@@ -5,6 +5,7 @@ import { detectPlatform } from "./lib/metrics/platform"
 import { detectScreenResolution } from "./lib/metrics/screenResolution"
 import { detectFonts } from "./lib/metrics/fonts"
 import { detectCanvas } from "./lib/metrics/canvas"
+import { calculateDetectability } from "./lib/scoring";
 
 function App() {
   const [browser, setBrowser] = useState(null);
@@ -12,47 +13,87 @@ function App() {
   const [screenResolution, setScreenResolution] = useState(null);
   const [fonts, setFonts] = useState(null);
   const [webGl, setWebGl] = useState(null);
+  const [score, setScore] = useState(null)
 
   useEffect(() => {
     const userAgent = detectBrowser();
     setBrowser(userAgent);
+
     const platformResult = detectPlatform();
     setPlatform(platformResult);
+
     const screenResolutionResult = detectScreenResolution();
     setScreenResolution(screenResolutionResult);
+
     const fontsResult = detectFonts();
     setFonts(fontsResult);
+
     const canvas = detectCanvas();
     setWebGl(canvas);
+
+    const scoreResult = calculateDetectability({
+      browser: userAgent,
+      platform: platformResult,
+      screenResolution: screenResolutionResult,
+      fonts: fontsResult,
+      webGl: canvas,
+    });
+    setScore(scoreResult);
   }, []);
 
   return (
     <div>
       <h1>PlainSite</h1>
+
+      {score && (
+        <div>
+          <h2>Your Detectability</h2>
+          <h3>You are ~{score.detectabilityPercentage.toFixed(2)}% detectable.</h3>
+          <p>
+            Based on your browser setup, you are 1 in approximately{" "}
+            {score.anonymitySetSize.toLocaleString()} people worldwide.
+          </p>
+          <p>{score.totalBits} bits of identifying information</p>
+
+          <h3>Breakdown by Metric</h3>
+          <ul>
+            <li>Browser ({score.metricBreakdown.browser.name}): {score.metricBreakdown.browser.bits} bits</li>
+            <li>Platform/OS ({score.metricBreakdown.platform.name}): {score.metricBreakdown.platform.bits} bits</li>
+            <li>Screen Resolution: {score.metricBreakdown.screenResolution.bits} bits</li>
+            <li>Fonts: {score.metricBreakdown.fonts.bits} bits</li>
+            <li>WebGL/Canvas: {score.metricBreakdown.webgl.bits} bits</li>
+          </ul>
+        </div>
+      )}
+
       {browser && (
         <div>
           <h2>{browser.label}</h2>
           <p>{browser.value}</p>
         </div>
       )}
+
       {platform && (
         <div>
           <h2>{platform.label}</h2>
           <p>{platform.value}</p>
         </div>
       )}
+
       {screenResolution && (
         <div>
           <h2>{screenResolution.label}</h2>
           <p>{screenResolution.value}</p>
         </div>
       )}
+
       {fonts && (
         <div>
           <h2>{fonts.label}</h2>
           <p>{fonts.value}</p>
         </div>
       )}
+
       {webGl && (
         <div>
           <h2>{webGl.label}</h2>

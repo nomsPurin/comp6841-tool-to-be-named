@@ -45,5 +45,5 @@ export const SCREEN_RESOLUTION_SHARE = {
   "2560x1440": 0.0136,
   "1440x900": 0.0123,
   "3840x2160": 0.0122,
-  "_default": 0.4206,
+  "_other": 0.4206,
 };
