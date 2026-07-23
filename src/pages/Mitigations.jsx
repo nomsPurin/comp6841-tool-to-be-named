@@ -1,34 +1,48 @@
-import { mitigateGeneral, mitigateBrowser, mitigatePlatform, mitigateScreenResolution, mitigateFonts, mitigateWebGl } from "../lib/mitigations";
+import { mitigateGeneral, mitigateBrowser, mitigatePlatform, mitigateScreenResolution, mitigateFonts, mitigateWebGL } from "../lib/mitigations";
 import { Link } from "react-router-dom";
 
 function Mitigations() {
+  const general = mitigateGeneral();
+
   return (
     <div>
-      <Link to="/">Back to your results</Link>
+      <Link to="/" className="nav-link back-link">Back to your results</Link>
       <h1>How to Reduce Your Detectability</h1>
 
-      <h2>Overall Advice</h2>
-      <p>{mitigateGeneral().intro}</p>
-      <ul>
-      {mitigateGeneral().tips.map((tip, index) => (
-          <li key={index}>{tip}</li>
-      ))}
-      </ul>
+      <div className="metric-card">
+        <h2>Overall Advice</h2>
+        <p>{general.intro}</p>
+        <ul>
+          {general.tips.map((tip, index) => (
+            <li key={index}>{tip}</li>
+          ))}
+        </ul>
+      </div>
 
-      <h2>Browser</h2>
-      <p>{mitigateBrowser()}</p>
+      <div className="metric-card">
+        <h2>Browser</h2>
+        <p>{mitigateBrowser()}</p>
+      </div>
 
-      <h2>Operating System</h2>
-      <p>{mitigatePlatform()}</p>
+      <div className="metric-card">
+        <h2>Operating System</h2>
+        <p>{mitigatePlatform()}</p>
+      </div>
 
-      <h2>Screen Resolution</h2>
-      <p>{mitigateScreenResolution()}</p>
+      <div className="metric-card">
+        <h2>Screen Resolution</h2>
+        <p>{mitigateScreenResolution()}</p>
+      </div>
 
-      <h2>Fonts</h2>
-      <p>{mitigateFonts()}</p>
+      <div className="metric-card">
+        <h2>Fonts</h2>
+        <p>{mitigateFonts()}</p>
+      </div>
 
-      <h2>WebGL/Canvas (Hardware)</h2>
-      <p>{mitigateWebGl()}</p>
+      <div className="metric-card">
+        <h2>WebGL/Canvas (Hardware)</h2>
+        <p>{mitigateWebGL()}</p>
+      </div>
     </div>
   );
 }
