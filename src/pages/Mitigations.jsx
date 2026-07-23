@@ -1,4 +1,4 @@
-import { mitigateGeneral, mitigateBrowser, mitigatePlatform, mitigateScreenResolution, mitigateFonts, mitigateWebGL } from "../lib/mitigations";
+import { mitigateGeneral, mitigateBrowser, mitigatePlatform, mitigateScreenResolution, mitigateFonts, mitigateWebGl } from "../lib/mitigations";
 import { Link } from "react-router-dom";
 
 function Mitigations() {
@@ -41,7 +41,7 @@ function Mitigations() {
 
       <div className="metric-card">
         <h2>WebGL/Canvas (Hardware)</h2>
-        <p>{mitigateWebGL()}</p>
+        <p>{mitigateWebGl()}</p>
       </div>
     </div>
   );

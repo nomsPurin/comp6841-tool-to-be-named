@@ -116,3 +116,14 @@ h1 {
   background: #A63D40;
   color: #F4F0E4;
 }
+
+.back-link {
+  margin-bottom: 32px;
+  border-color: #000000;
+  color: #1A1815;
+}
+
+.back-link:hover {
+  background: #1A1815;
+  color: #F4F0E4;
+}
