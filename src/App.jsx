@@ -8,6 +8,7 @@ import { detectCanvas } from "./lib/metrics/canvas"
 import { calculateDetectability } from "./lib/scoring";
 import { translateBrowser, translateOs, translateScreenResolution, translateFonts, translateWebGl } from "./lib/translation";
 import { Link } from "react-router-dom";
+import {mitigateBrowser, mitigatePlatform, mitigateScreenResolution, mitigateFonts, mitigateWebGl } from "./lib/mitigations";
 
 function App() {
   const [browser, setBrowser] = useState(null);
@@ -56,59 +57,133 @@ function App() {
             Based on your browser setup, you are 1 in approximately{" "}
             {score.anonymitySetSize.toLocaleString()} people worldwide.
           </p>
-          <p>{score.totalBits} bits of identifying information</p>
+          <p>In total, you have {score.totalBits} bits of identifying information.</p>
 
+          <div className="breakdown">
           <h3>Breakdown by Metric</h3>
           <ul>
-            <li>Browser ({score.metricBreakdown.browser.name}): {score.metricBreakdown.browser.bits} bits</li>
-            <li>Platform/OS ({score.metricBreakdown.platform.name}): {score.metricBreakdown.platform.bits} bits</li>
-            <li>Screen Resolution: {score.metricBreakdown.screenResolution.bits} bits</li>
-            <li>Fonts: {score.metricBreakdown.fonts.bits} bits</li>
-            <li>WebGL: {score.metricBreakdown.webGl.bits} bits</li>
+            <li>
+              <span>Browser ({score.metricBreakdown.browser.name})</span>
+              <span>{score.metricBreakdown.browser.bits} bits</span>
+            </li>
+            <li>
+              <span>Platform/OS ({score.metricBreakdown.platform.name})</span>
+              <span>{score.metricBreakdown.platform.bits} bits</span>
+            </li>
+            <li>
+              <span>Screen Resolution</span>
+              <span>{score.metricBreakdown.screenResolution.bits} bits</span>
+            </li>
+            <li>
+              <span>Fonts</span>
+              <span>{score.metricBreakdown.fonts.bits} bits</span>
+            </li>
+            <li>
+              <span>WebGL/Canvas</span>
+              <span>{score.metricBreakdown.webGl.bits} bits</span>
+            </li>
           </ul>
         </div>
+        </div>
       )}
-      <Link to="/mitigations">See how to reduce your detectability</Link>
+      <Link to="/mitigations" className="nav-link">
+        See how to reduce your detectability
+      </Link>
 
       {browser && score && (
-        <div>
+        <div className="metric-card">
           <h2>{browser.label}</h2>
-          <p>{browser.value}</p>
-          <p><em>{translateBrowser(score.metricBreakdown.browser.name)}</em></p>
-        </div>
-      )}
+          <p className="bits-value">{browser.value}</p>
+          <em>
+            {translateBrowser(
+              score.metricBreakdown.browser.name,
+              score.metricBreakdown.browser.bits
+            )}
+          <br></br>
+          <br></br>
+          </em>
+          <div className="mitigation">
+            <strong>What you can do<br></br></strong>
+            {mitigateBrowser()}
+          </div>
+      </div>
+    )}
 
-      {platform && score && (
-        <div>
-          <h2>{platform.label}</h2>
-          <p>{platform.value}</p>
-          <p><em>{translateOs(score.metricBreakdown.platform.name)}</em></p>
+    {platform && score && (
+      <div className="metric-card">
+        <h2>{platform.label}</h2>
+        <p className="bits-value">{platform.value}</p>
+        <em>
+          {translateOs(
+            score.metricBreakdown.platform.name,
+            score.metricBreakdown.platform.bits
+          )}
+        <br></br>
+        <br></br>
+        </em>
+        <div className="mitigation">
+          <strong>What you can do<br></br></strong>
+          {mitigatePlatform()}
         </div>
-      )}
+      </div>
+    )}
 
-      {screenResolution && score && (
-        <div>
-          <h2>{screenResolution.label}</h2>
-          <p>{screenResolution.value}</p>
-          <p><em>{translateScreenResolution(screenResolution.value)}</em></p>
+    {screenResolution && score && (
+      <div className="metric-card">
+        <h2>{screenResolution.label}</h2>
+        <p className="bits-value">{screenResolution.value}</p>
+        <em>
+          {translateScreenResolution(
+            screenResolution.value,
+            score.metricBreakdown.screenResolution.bits
+          )}
+        </em>
+        <br></br>
+        <br></br>
+        <div className="mitigation">
+          <strong>What you can do<br></br></strong>
+          {mitigateScreenResolution()}
         </div>
-      )}
+      </div>
+    )}
 
-      {fonts && score && (
-        <div>
-          <h2>{fonts.label}</h2>
-          <p>{fonts.value}</p>
-          <p><em>{translateFonts(fonts.value.split(", ").length)}</em></p>
+    {fonts && score && (
+      <div className="metric-card">
+        <h2>{fonts.label}</h2>
+        <p className="bits-value">{fonts.value}</p>
+        <em>
+          {translateFonts(
+            fonts.value.split(", ").length,
+            score.metricBreakdown.fonts.bits
+          )}
+        </em>
+        <br></br>
+        <br></br>
+        <div className="mitigation">
+          <strong>What you can do<br></br></strong>
+          {mitigateFonts()}
         </div>
-      )}
+      </div>
+    )}
 
-      {webGl && score && (
-        <div>
-          <h2>{webGl.label}</h2>
-          <p>{webGl.value}</p>
-          <p><em>{translateWebGl(webGl.value, score.metricBreakdown.webGl.bits)}</em></p>
+    {webGl && score && (
+      <div className="metric-card">
+        <h2>{webGl.label}</h2>
+        <p className="bits-value">{webGl.value}</p>
+        <em>
+          {translateWebGl(
+            webGl.value,
+            score.metricBreakdown.webGl.bits
+          )}
+        </em>
+        <br></br>
+        <br></br>
+        <div className="mitigation">
+          <strong>What you can do<br></br></strong>
+          {mitigateWebGl()}
         </div>
-      )}
+      </div>
+    )}
     </div>
   );
 }

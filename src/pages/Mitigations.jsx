@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function Mitigations() {
   return (
     <div>
-      <Link to="/">← Back to your results</Link>
+      <Link to="/">Back to your results</Link>
       <h1>How to Reduce Your Detectability</h1>
 
       <h2>Overall Advice</h2>

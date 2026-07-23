@@ -48,3 +48,62 @@ h1 {
   padding: 6px 16px;
   margin: 4px 0 16px;
 }
+
+.breakdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.breakdown li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 10px 14px;
+  background: #f0f1f4;
+  border-radius: 2px;
+}
+
+.metric-card {
+  border: 1.5px solid #000000;
+  border-radius: 6px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.metric-card h2 {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #000000;
+}
+
+.bits-value {
+  font-size: 0.8rem;
+  background: #ebebeb;
+  padding: 8px 10px;
+  border-radius: 3px;
+  opacity: 0.75;
+  margin: 0 0 14px;
+}
+
+.nav-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #A63D40;
+  text-decoration: none;
+  border: 1.5px solid #A63D40;
+  padding: 10px 18px;
+  border-radius: 4px;
+  margin-top: 15px;
+  margin-bottom: 44px;
+  width: 95%;
+}
+
+.nav-link:hover {
+  background: #A63D40;
+  color: #F4F0E4;
+}
