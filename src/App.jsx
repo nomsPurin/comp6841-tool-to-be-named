@@ -10,6 +10,7 @@ import { translateBrowser, translateOs, translateScreenResolution, translateFont
 import { Link } from "react-router-dom";
 import {mitigateBrowser, mitigatePlatform, mitigateScreenResolution, mitigateFonts, mitigateWebGl } from "./lib/mitigations";
 
+// meow meow vercel leave me alone
 function App() {
   const [browser, setBrowser] = useState(null);
   const [platform, setPlatform] = useState(null);

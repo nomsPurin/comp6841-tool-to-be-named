@@ -54,7 +54,7 @@ export function extractOsName(platform, userAgent) {
 
 // final scoring logic
 
-// Represents a "typical" configuration: Chrome, Windows, 1920x1080, common fonts, generic WebGl
+// represents a basic setup: Chrome, Windows, 1920x1080, common fonts, generic WebGl
 function calculateBaselineBits() {
   const typicalBrowserBits = calculateSurprisal("Chrome", BROWSER_SHARE);
   const typicalOsBits = calculateSurprisal("Windows", OS_SHARE);
