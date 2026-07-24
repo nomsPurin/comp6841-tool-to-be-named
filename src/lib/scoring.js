@@ -21,7 +21,7 @@ export function estimateFontEntropy(detectedFonts) {
 // from EFF Panotpiclick/Cover Your Tracks research
 const CANVAS_BASELINE_BITS = 10;
 
-export function estimateWebGLEntropy(rendererString) {
+export function estimateWebGlEntropy(rendererString) {
   const genericIndicators = ["Generic", "Software", "SwiftShader", "Basic Render"];
   const isGeneric = genericIndicators.some(term => rendererString.includes(term));
 
@@ -54,10 +54,21 @@ export function extractOsName(platform, userAgent) {
 
 // final scoring logic
 
-export function calculateDetectabilityPercentage(anonymitySetSize) {
-  const chanceOfSharing = (1 / anonymitySetSize) * 100;
-  const detectabilityPercentage = 100 - chanceOfSharing;
-  return detectabilityPercentage;
+// Represents a "typical" configuration: Chrome, Windows, 1920x1080, common fonts, generic WebGl
+function calculateBaselineBits() {
+  const typicalBrowserBits = calculateSurprisal("Chrome", BROWSER_SHARE);
+  const typicalOsBits = calculateSurprisal("Windows", OS_SHARE);
+  const typicalResolutionBits = calculateSurprisal("1920x1080", SCREEN_RESOLUTION_SHARE);
+  const typicalFontsBits = estimateFontEntropy(["Arial", "Verdana", "Times New Roman", "Courier New", "Georgia", "Trebuchet MS"]);
+  const typicalWebGlBits = estimateWebGlEntropy("Generic Renderer");
+
+  return typicalBrowserBits + typicalOsBits + typicalResolutionBits + typicalFontsBits + typicalWebGlBits;
+}
+
+export function calculateRelativeDetectability(userBits, typicalBits) {
+  const baselineBitsDiff = userBits - typicalBits;
+  const relativeRarity = Math.pow(2, baselineBitsDiff);
+  return relativeRarity;
 }
 
 export function calculateDetectability({ browser, platform, screenResolution, fonts, webGl }) {
@@ -71,12 +82,13 @@ export function calculateDetectability({ browser, platform, screenResolution, fo
   const detectedFontList = fonts.value === "None" ? [] : fonts.value.split(", ");
   const fontsBits = estimateFontEntropy(detectedFontList);
 
-  const webGlBits = estimateWebGLEntropy(webGl.value);
+  const webGlBits = estimateWebGlEntropy(webGl.value);
 
   const totalBits = browserBits + osBits + resolutionBits + fontsBits + webGlBits;
   const anonymitySetSize = Math.round(Math.pow(2, totalBits));
 
-  const detectabilityPercentage = calculateDetectabilityPercentage(anonymitySetSize);
+  const typicalBits = calculateBaselineBits();
+  const relativeRarity = calculateRelativeDetectability(totalBits, typicalBits);
 
   return {
     metricBreakdown: {
@@ -88,6 +100,7 @@ export function calculateDetectability({ browser, platform, screenResolution, fo
     },
     totalBits: totalBits.toFixed(1),
     anonymitySetSize,
-    detectabilityPercentage,
+    typicalBits: typicalBits.toFixed(1),
+    relativeRarity: relativeRarity.toFixed(1),
   };
 }

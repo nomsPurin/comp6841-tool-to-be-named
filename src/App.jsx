@@ -51,8 +51,12 @@ function App() {
       {score && (
         <div className="score-card">
           <h2>Your Detectability</h2>
-          <div className="score-stamp">{score.detectabilityPercentage.toFixed(1)}%</div>
-          <p>You are approximately this identifiable compared to other internet users.</p>
+          <div className="score-stamp">{score.relativeRarity}x</div>
+          <p>
+            You are approximately {score.relativeRarity} times more identifiable than someone
+            with a typical setup (common browser, common operating system, common screen
+            resolution, and common fonts).
+          </p>
           <p>
             Based on your browser setup, you are 1 in approximately{" "}
             {score.anonymitySetSize.toLocaleString()} people worldwide.
