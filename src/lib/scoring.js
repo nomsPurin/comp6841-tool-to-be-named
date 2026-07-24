@@ -54,21 +54,12 @@ export function extractOsName(platform, userAgent) {
 
 // final scoring logic
 
-// represents a basic setup: Chrome, Windows, 1920x1080, common fonts, generic WebGl
-function calculateBaselineBits() {
-  const typicalBrowserBits = calculateSurprisal("Chrome", BROWSER_SHARE);
-  const typicalOsBits = calculateSurprisal("Windows", OS_SHARE);
-  const typicalResolutionBits = calculateSurprisal("1920x1080", SCREEN_RESOLUTION_SHARE);
-  const typicalFontsBits = estimateFontEntropy(["Arial", "Verdana", "Times New Roman", "Courier New", "Georgia", "Trebuchet MS"]);
-  const typicalWebGlBits = estimateWebGlEntropy("Generic Renderer");
+// reference ceiling based on common setup
+const DETECTABILITY_CEILING_BITS = 45;
 
-  return typicalBrowserBits + typicalOsBits + typicalResolutionBits + typicalFontsBits + typicalWebGlBits;
-}
-
-export function calculateRelativeDetectability(userBits, typicalBits) {
-  const baselineBitsDiff = userBits - typicalBits;
-  const relativeRarity = Math.pow(2, baselineBitsDiff);
-  return relativeRarity;
+export function calculateDetectabilityPercentage(totalBits) {
+  const percentage = (totalBits / DETECTABILITY_CEILING_BITS) * 100;
+  return Math.min(percentage, 100);
 }
 
 export function calculateDetectability({ browser, platform, screenResolution, fonts, webGl }) {
@@ -87,8 +78,7 @@ export function calculateDetectability({ browser, platform, screenResolution, fo
   const totalBits = browserBits + osBits + resolutionBits + fontsBits + webGlBits;
   const anonymitySetSize = Math.round(Math.pow(2, totalBits));
 
-  const typicalBits = calculateBaselineBits();
-  const relativeRarity = calculateRelativeDetectability(totalBits, typicalBits);
+  const detectabilityPercentage = calculateDetectabilityPercentage(totalBits);
 
   return {
     metricBreakdown: {
@@ -100,7 +90,6 @@ export function calculateDetectability({ browser, platform, screenResolution, fo
     },
     totalBits: totalBits.toFixed(1),
     anonymitySetSize,
-    typicalBits: typicalBits.toFixed(1),
-    relativeRarity: relativeRarity.toFixed(1),
+    detectabilityPercentage,
   };
 }
