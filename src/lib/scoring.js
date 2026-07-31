@@ -54,7 +54,7 @@ export function extractOsName(platform, userAgent) {
 
 // final scoring logic
 
-// reference ceiling based on common setup
+// reference ceiling based on OperaGX setup
 const DETECTABILITY_CEILING_BITS = 45;
 
 export function calculateDetectabilityPercentage(totalBits) {
